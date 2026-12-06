@@ -17,6 +17,29 @@ To use WebhookUtil in your Roblox project:
    local newWebhook = WebhookUtil.new(webhook)
    ```
 
+## 0.1.0: relay and real results
+
+Discord rate-limits and refuses Roblox's shared IPs, so posts now go through Bay's webhook relay. Discord URLs are rewritten automatically (`WebhookUtil.RelayBase`). Pass `{ Direct = true }` to `new` to post straight to Discord, for example in Studio.
+
+`Send`, `Edit` and `Delete` yield and return `ok, result`:
+
+- `ok` is true only if Discord accepted the post on every webhook.
+- `result.MessageIds[i]` is the posted message id for webhook `i`. Pass `result.MessageIds` to `Edit` or `Delete`.
+- `result.Errors[i]` is the reason webhook `i` failed, like `HTTP 404: Unknown Webhook`.
+
+```luau
+local ok, result = webhook:CreateEmbed():SetTitle("Vote"):Send()
+if ok then
+    webhook:CreateEmbed():SetTitle("Vote (updated)"):Edit(result.MessageIds)
+else
+    warn(result.Errors[1])
+end
+```
+
+Embed text is trimmed to Discord's limits (title 256, field value 1024, 25 fields, 6000 total), so an over-long value no longer makes Discord reject the whole post. `SetTimestamp(unixTime?)` now uses the time you pass.
+
+`lune run test/run.luau` runs the tests. Add `<relayBase> <webhookUrl>` for a live run.
+
 ## Usage
 
 ### Creating a WebhookUtil Instance

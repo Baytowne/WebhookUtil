@@ -3,9 +3,9 @@ name = "baytowne/webhookutil"
 description = "A utility library for handling webhooks."
 license = "MIT"
 authors = ["Ethan"]
-version = "0.0.2"
+version = "0.1.0"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
-exclude = [".gitignore", "README.md", "LICENSE.txt", "selene.toml"]
+exclude = [".gitignore", "README.md", "LICENSE.txt", "selene.toml", "test"]
 
 [dependencies]
